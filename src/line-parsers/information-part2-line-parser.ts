@@ -1,4 +1,4 @@
-import type { InformationPart2Line } from "../lines/information-part2-line";
+import { InformationPart2Line } from "../lines/information-part2-line";
 import { SequenceNumber } from "../values/sequence-number";
 import { SequenceNumberDetail } from "../values/sequence-number-detail";
 import { Message } from "../values/message";

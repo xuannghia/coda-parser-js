@@ -1,4 +1,4 @@
-import type { TransactionPart2Line } from "../lines/transaction-part2-line";
+import { TransactionPart2Line } from "../lines/transaction-part2-line";
 import { SequenceNumber } from "../values/sequence-number";
 import { SequenceNumberDetail } from "../values/sequence-number-detail";
 import { Message } from "../values/message";

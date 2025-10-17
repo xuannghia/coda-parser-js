@@ -1,4 +1,4 @@
-import type { InitialStateLine } from "../lines/initial-state-line";
+import { InitialStateLine } from "../lines/initial-state-line";
 import { PaperStatementSequenceNumber } from "../values/paper-statement-sequence-number";
 import { StatementSequenceNumber } from "../values/statement-sequence-number";
 import { Account } from "../values/account";

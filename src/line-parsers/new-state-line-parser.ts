@@ -1,4 +1,4 @@
-import type { NewStateLine } from "../lines/new-state-line";
+import { NewStateLine } from "../lines/new-state-line";
 import { StatementSequenceNumber } from "../values/statement-sequence-number";
 import { AccountFull } from "../values/account-full";
 import { Amount } from "../values/amount";

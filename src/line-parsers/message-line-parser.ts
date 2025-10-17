@@ -1,4 +1,4 @@
-import type { MessageLine } from "../lines/message-line";
+import { MessageLine } from "../lines/message-line";
 import { SequenceNumber } from "../values/sequence-number";
 import { SequenceNumberDetail } from "../values/sequence-number-detail";
 import { Message } from "../values/message";
