@@ -124,25 +124,20 @@ export class TransactionParser {
       [LineType.TRANSACTION_PART1, LineType.TRANSACTION_PART2, LineType.TRANSACTION_PART3]
     );
 
-    const messageBuilder: string[] = [];
-    for (const line of transactionLines) {
-      let msg: Message | null = null;
+    let message = transactionLines.map(line => {
       if (line.type === LineType.TRANSACTION_PART1) {
-        msg = (line as TransactionPart1Line).messageOrStructuredMessage.message;
+        return (line as TransactionPart1Line).messageOrStructuredMessage.message?.value;
       } else if (line.type === LineType.TRANSACTION_PART2) {
-        msg = (line as TransactionPart2Line).message;
+        return (line as TransactionPart2Line).message?.value;
       } else if (line.type === LineType.TRANSACTION_PART3) {
-        msg = (line as TransactionPart3Line).message;
+        return (line as TransactionPart3Line).message?.value;
       }
-      if (msg) {
-        messageBuilder.push(msg.value);
-      }
-    }
-
-    if (messageBuilder.length === 0) {
+    }).join('');
+    
+    if (!message) {
       const transactionLine = this.getFirstLineOfType(lines, LineType.TRANSACTION_PART2) as TransactionPart2Line | null;
       if (transactionLine && transactionLine.clientReference.value) {
-        messageBuilder.push(transactionLine.clientReference.value);
+        message += transactionLine.clientReference.value;
       }
 
       const informationLines = this.filterLinesOfTypes(
@@ -150,25 +145,21 @@ export class TransactionParser {
         [LineType.INFORMATION_PART1, LineType.INFORMATION_PART2, LineType.INFORMATION_PART3]
       );
 
-      if (messageBuilder.length > 0) {
-        messageBuilder.push(' ');
+      if (message) {
+        message += ' ';
       }
-      for (const line of informationLines) {
-        let msg: Message | null = null;
+      message += informationLines.map(line => {
         if (line.type === LineType.INFORMATION_PART1) {
-          msg = (line as InformationPart1Line).messageOrStructuredMessage.message;
+          return (line as InformationPart1Line).messageOrStructuredMessage.message?.value;
         } else if (line.type === LineType.INFORMATION_PART2) {
-          msg = (line as InformationPart2Line).message;
+          return (line as InformationPart2Line).message?.value;
         } else if (line.type === LineType.INFORMATION_PART3) {
-          msg = (line as InformationPart3Line).message;
+          return (line as InformationPart3Line).message?.value;
         }
-        if (msg) {
-          messageBuilder.push(msg.value);
-        }
-      }
+      }).join('');
     }
 
-    return messageBuilder.join('').trim();
+    return message.trim();
   }
 
   private getFirstLineOfType(lines: LineInterface[], type: LineType): LineInterface | null {
