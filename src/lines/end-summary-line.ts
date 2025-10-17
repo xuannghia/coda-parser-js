@@ -4,11 +4,11 @@ import type { Amount } from '../values/amount';
 
 export class EndSummaryLine implements LineInterface {
   readonly type: LineType.END_SUMMARY = LineType.END_SUMMARY;
-  readonly debetAmount: Amount;
+  readonly debitAmount: Amount;
   readonly creditAmount: Amount;
 
-  constructor(debetAmount: Amount, creditAmount: Amount) {
-    this.debetAmount = debetAmount;
+  constructor(debitAmount: Amount, creditAmount: Amount) {
+    this.debitAmount = debitAmount;
     this.creditAmount = creditAmount;
   }
 }

@@ -1,4 +1,4 @@
-import { InvalidValueException } from "./exceptions/invalid-value-execption";
+import { InvalidValueException } from "./exceptions/invalid-value-exception";
 
 export function trimSpace(string: string) {
   const value = string.replace(/^ +| +$/g, ' ')

@@ -1,5 +1,5 @@
 import { validateStringLength, validateStringDigitOnly } from '../helpers';
-import { InvalidValueException } from '../exceptions/invalid-value-execption';
+import { InvalidValueException } from '../exceptions/invalid-value-exception';
 
 export class SequenceNumberDetail {
   readonly value: number;
