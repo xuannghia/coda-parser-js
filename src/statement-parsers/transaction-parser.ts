@@ -9,7 +9,6 @@ import type { InformationPart3Line } from '../lines/information-part3-line';
 import { Transaction } from '../statements/transaction';
 import { TransactionCode } from '../statements/transaction-code';
 import { AccountOtherPartyParser } from './account-other-party-parser';
-import type { Message } from '../values/message';
 import type { SepaDirectDebit } from '../values/sepa-direct-debit';
 
 export class TransactionParser {

@@ -8,8 +8,11 @@ export function trimSpace(string: string) {
   return value;
 }
 
-export function getTrimmedData(data: string, startPosition: number, length = 0) {
-  return data.substring(startPosition + length).trim();
+export function getTrimmedData(data: string, startPosition: number, length?: number) {
+  if (length === undefined) {
+    return data.substring(startPosition).trim();
+  }
+  return data.substring(startPosition, startPosition + length).trim();
 }
 
 export function formatDateString(dateCoda: string) {
