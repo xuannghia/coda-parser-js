@@ -1,19 +1,18 @@
 import type { AccountOtherParty } from './account-other-party';
 import type { TransactionCode } from './transaction-code';
 import type { SepaDirectDebit } from '../values/sepa-direct-debit';
-import type { DateString } from '../values/date';
 
 export class Transaction {
   readonly account: AccountOtherParty;
   readonly statementSequence: number;
   readonly transactionSequence: number;
   readonly transactionSequenceDetail: number;
-  readonly transactionDate: DateString;
-  readonly valutaDate: DateString;
+  readonly transactionDate: string;
+  readonly valutaDate: string;
   readonly amount: number;
   readonly message: string;
   readonly structuredMessage: string;
-  readonly sepaDirectDebit: SepaDirectDebit;
+  readonly sepaDirectDebit: SepaDirectDebit | null;
   readonly transactionCode: TransactionCode;
   readonly clientReference: string;
 
@@ -22,12 +21,12 @@ export class Transaction {
     statementSequence: number,
     transactionSequence: number,
     transactionSequenceDetail: number,
-    transactionDate: DateString,
-    valutaDate: DateString,
+    transactionDate: string,
+    valutaDate: string,
     amount: number,
     message: string,
     structuredMessage: string,
-    sepaDirectDebit: SepaDirectDebit,
+    sepaDirectDebit: SepaDirectDebit | null,
     transactionCode: TransactionCode,
     clientReference: string
   ) {
