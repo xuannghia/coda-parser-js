@@ -1,6 +1,6 @@
 import type { LineInterface } from './line-interface';
 import { LineType } from './line-type';
-import type { Date } from '../values/date';
+import type { DateString } from '../values/date';
 import type { BankIdentificationNumber } from '../values/bank-identification-number';
 import type { ApplicationCode } from '../values/application-code';
 import type { FileReference } from '../values/file-reference';
@@ -14,7 +14,7 @@ import type { VersionCode } from '../values/version-code';
 
 export class IdentificationLine implements LineInterface {
   readonly type: LineType.IDENTIFICATION = LineType.IDENTIFICATION;
-  readonly creationDate: Date;
+  readonly creationDate: DateString;
   readonly bankIdentificationNumber: BankIdentificationNumber;
   readonly isDuplicate: boolean;
   readonly applicationCode: ApplicationCode;
@@ -28,7 +28,7 @@ export class IdentificationLine implements LineInterface {
   readonly versionCode: VersionCode;
 
   constructor(
-    creationDate: Date,
+    creationDate: DateString,
     bankIdentificationNumber: BankIdentificationNumber,
     isDuplicate: boolean,
     applicationCode: ApplicationCode,

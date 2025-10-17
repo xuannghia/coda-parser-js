@@ -3,20 +3,20 @@ import { LineType } from './line-type';
 import type { StatementSequenceNumber } from '../values/statement-sequence-number';
 import type { AccountFull } from '../values/account-full';
 import type { Amount } from '../values/amount';
-import type { Date } from '../values/date';
+import type { DateString } from '../values/date';
 
 export class NewStateLine implements LineInterface {
   readonly type: LineType.NEW_STATE = LineType.NEW_STATE;
   readonly statementSequenceNumber: StatementSequenceNumber;
   readonly account: AccountFull;
   readonly balance: Amount;
-  readonly date: Date;
+  readonly date: DateString;
 
   constructor(
     statementSequenceNumber: StatementSequenceNumber,
     account: AccountFull,
     balance: Amount,
-    date: Date
+    date: DateString
   ) {
     this.statementSequenceNumber = statementSequenceNumber;
     this.account = account;

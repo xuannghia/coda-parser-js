@@ -7,12 +7,12 @@ import { Currency } from './currency';
 import { Country } from './country';
 
 export class Account {
-  readonly accountName: AccountName;
-  readonly accountDescription: AccountDescription;
-  readonly accountNumberType: AccountNumberType;
-  readonly accountNumber: AccountNumber;
-  readonly accountCurrency: Currency;
-  readonly accountCountry: Country;
+  readonly name: AccountName;
+  readonly description: AccountDescription;
+  readonly numberType: AccountNumberType;
+  readonly number: AccountNumber;
+  readonly currency: Currency;
+  readonly country: Country;
 
   constructor(accountNumberTypeString: string, accountInfo: string, accountNameInfo: string) {
     validateStringLength(accountInfo, 37, 'Account');
@@ -24,12 +24,12 @@ export class Account {
     const accountCurrency = accountInfoArray[2] as string;
     const accountCountry = accountInfoArray[3] as string;
 
-    this.accountNumberType = new AccountNumberType(accountNumberTypeString);
-    this.accountName = new AccountName(accountNameInfo.substring(0, 26));
-    this.accountDescription = new AccountDescription(accountNameInfo.substring(26, 61));
-    this.accountNumber = new AccountNumber(accountNumber, accountIsIban);
-    this.accountCurrency = new Currency(accountCurrency);
-    this.accountCountry = new Country(accountCountry);
+    this.numberType = new AccountNumberType(accountNumberTypeString);
+    this.name = new AccountName(accountNameInfo.substring(0, 26));
+    this.description = new AccountDescription(accountNameInfo.substring(26, 61));
+    this.number = new AccountNumber(accountNumber, accountIsIban);
+    this.currency = new Currency(accountCurrency);
+    this.country = new Country(accountCountry);
   }
 
   private addAccountInfo(accountInfo: string, accountType: string): [boolean, string, string, string] {

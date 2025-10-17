@@ -3,7 +3,7 @@ import { SequenceNumber } from "../values/sequence-number";
 import { SequenceNumberDetail } from "../values/sequence-number-detail";
 import { BankReference } from "../values/bank-reference";
 import { Amount } from "../values/amount";
-import { Date } from "../values/date";
+import { DateString } from "../values/date";
 import { TransactionCode } from "../values/transaction-code";
 import { MessageOrStructuredMessage } from "../values/message-or-structured-message";
 import { StatementSequenceNumber } from "../values/statement-sequence-number";
@@ -19,10 +19,10 @@ export class TransactionPart1LineParser implements LineParserInterface {
       new SequenceNumberDetail(line.substring(6, 10)),
       new BankReference(line.substring(10, 31)),
       new Amount(line.charAt(31) + line.substring(32, 47), true),
-      new Date(line.substring(47, 53)),
+      new DateString(line.substring(47, 53)),
       transactionCode,
       new MessageOrStructuredMessage(line.substring(61, 115), transactionCode),
-      new Date(line.substring(115, 121)),
+      new DateString(line.substring(115, 121)),
       new StatementSequenceNumber(line.substring(121, 124)),
       new GlobalizationCode(line.substring(124, 125))
     );

@@ -1,8 +1,8 @@
 import { validateStringMultipleLengths, getTrimmedData } from '../helpers';
-import { Date } from './date';
+import { DateString } from './date';
 
 export class SepaDirectDebit {
-  private readonly settlementDate: Date;
+  private readonly settlementDate: DateString;
   private readonly type: number;
   private readonly scheme: number;
   private readonly paidReason: number;
@@ -12,7 +12,7 @@ export class SepaDirectDebit {
   constructor(value: string) {
     validateStringMultipleLengths(value, [50, 70], 'SepaDirectDebit');
 
-    this.settlementDate = new Date(value.substring(0, 6));
+    this.settlementDate = new DateString(value.substring(0, 6));
     this.type = parseInt(value.substring(6, 7));
     this.scheme = parseInt(value.substring(7, 8));
     this.paidReason = parseInt(value.substring(8, 9));
@@ -20,7 +20,7 @@ export class SepaDirectDebit {
     this.mandateReference = getTrimmedData(value, 44); // 35
   }
 
-  getSettlementDate(): Date {
+  getSettlementDate(): DateString {
     return this.settlementDate;
   }
 

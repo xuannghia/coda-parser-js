@@ -4,7 +4,7 @@ import type { PaperStatementSequenceNumber } from '../values/paper-statement-seq
 import type { StatementSequenceNumber } from '../values/statement-sequence-number';
 import type { Account } from '../values/account';
 import type { Amount } from '../values/amount';
-import type { Date } from '../values/date';
+import type { DateString } from '../values/date';
 
 export class InitialStateLine implements LineInterface {
   readonly type: LineType.INITIAL_STATE = LineType.INITIAL_STATE;
@@ -12,14 +12,14 @@ export class InitialStateLine implements LineInterface {
   readonly statementSequenceNumber: StatementSequenceNumber;
   readonly account: Account;
   readonly balance: Amount;
-  readonly date: Date;
+  readonly date: DateString;
 
   constructor(
     paperStatementSequenceNumber: PaperStatementSequenceNumber,
     statementSequenceNumber: StatementSequenceNumber,
     account: Account,
     balance: Amount,
-    date: Date
+    date: DateString
   ) {
     this.paperStatementSequenceNumber = paperStatementSequenceNumber;
     this.statementSequenceNumber = statementSequenceNumber;

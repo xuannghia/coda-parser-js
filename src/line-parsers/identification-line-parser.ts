@@ -4,7 +4,7 @@ import { ApplicationCode } from "../values/application-code";
 import { BankIdentificationNumber } from "../values/bank-identification-number";
 import { Bic } from "../values/bic";
 import { CompanyIdentificationNumber } from "../values/company-identification-number";
-import { Date } from "../values/date";
+import { DateString } from "../values/date";
 import { ExternalApplicationCode } from "../values/external-application-code";
 import { FileReference } from "../values/file-reference";
 import { RelatedReference } from "../values/related-reference";
@@ -15,7 +15,7 @@ import type { LineParserInterface } from "./line-parser-interface";
 export class IdentificationLineParser implements LineParserInterface {
   parse(line: string): IdentificationLine {
     return new IdentificationLine(
-      new Date(line.substring(5, 11)), // Adjusted to match the date format
+      new DateString(line.substring(5, 11)), // Adjusted to match the date format
       new BankIdentificationNumber(line.substring(11, 14)),
       line.charAt(16) == 'D',
       new ApplicationCode(line.substring(14, 16)),

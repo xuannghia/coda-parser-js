@@ -3,7 +3,7 @@ import { PaperStatementSequenceNumber } from "../values/paper-statement-sequence
 import { StatementSequenceNumber } from "../values/statement-sequence-number";
 import { Account } from "../values/account";
 import { Amount } from "../values/amount";
-import { Date } from "../values/date";
+import { DateString } from "../values/date";
 import type { LineParserInterface } from "./line-parser-interface";
 
 export class InitialStateLineParser implements LineParserInterface {
@@ -13,7 +13,7 @@ export class InitialStateLineParser implements LineParserInterface {
       new StatementSequenceNumber(line.substring(2, 5)),
       new Account(line.substring(1, 2), line.substring(5, 42), line.substring(64, 125)),
       new Amount(line.substring(42, 58), true),
-      new Date(line.substring(58, 64))
+      new DateString(line.substring(58, 64))
     );
   }
 

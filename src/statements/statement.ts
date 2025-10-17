@@ -1,24 +1,23 @@
-import type { Date } from '../values/date';
 import type { Account } from './account';
 import type { Transaction } from './transaction';
 
 export class Statement {
-  readonly date: Date;
+  readonly date: string;
   readonly account: Account;
   readonly sequenceNumber: number;
   readonly initialBalance: number;
   readonly newBalance: number;
-  readonly newDate: Date;
+  readonly newDate: string;
   readonly informationalMessage: string;
   readonly transactions: Transaction[];
 
   constructor(
-    date: Date,
+    date: string,
     account: Account,
     sequenceNumber: number,
     initialBalance: number,
     newBalance: number,
-    newDate: Date,
+    newDate: string,
     informationalMessage: string,
     transactions: Transaction[]
   ) {

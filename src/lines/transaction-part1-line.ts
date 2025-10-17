@@ -6,7 +6,7 @@ import type { SequenceNumber } from '../values/sequence-number';
 import type { SequenceNumberDetail } from '../values/sequence-number-detail';
 import type { BankReference } from '../values/bank-reference';
 import type { Amount } from '../values/amount';
-import type { Date } from '../values/date';
+import type { DateString } from '../values/date';
 import type { TransactionCode } from '../values/transaction-code';
 import type { MessageOrStructuredMessage } from '../values/message-or-structured-message';
 import type { StatementSequenceNumber } from '../values/statement-sequence-number';
@@ -18,10 +18,10 @@ export class TransactionPart1Line implements LineInterface, HasTransactionCode, 
   readonly sequenceNumberDetail: SequenceNumberDetail;
   readonly bankReference: BankReference;
   readonly amount: Amount;
-  readonly valutaDate: Date;
+  readonly valutaDate: DateString;
   readonly transactionCode: TransactionCode;
   readonly messageOrStructuredMessage: MessageOrStructuredMessage;
-  readonly transactionDate: Date;
+  readonly transactionDate: DateString;
   readonly statementSequenceNumber: StatementSequenceNumber;
   readonly globalizationCode: GlobalizationCode;
 
@@ -30,10 +30,10 @@ export class TransactionPart1Line implements LineInterface, HasTransactionCode, 
     sequenceNumberDetail: SequenceNumberDetail,
     bankReference: BankReference,
     amount: Amount,
-    valutaDate: Date,
+    valutaDate: DateString,
     transactionCode: TransactionCode,
     messageOrStructuredMessage: MessageOrStructuredMessage,
-    transactionDate: Date,
+    transactionDate: DateString,
     statementSequenceNumber: StatementSequenceNumber,
     globalizationCode: GlobalizationCode
   ) {
