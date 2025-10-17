@@ -18,8 +18,9 @@ yarn add coda-parser-js
 
 ```typescript
 import { parse } from 'coda-parser-js'
+import fs from 'fs'
 
-const codaContent = `... your CODA file content ...`
+const codaContent = fs.readFileSync('coda-file.cod', 'utf8')
 const statements = parse(codaContent)
 
 // Access statement data

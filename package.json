@@ -12,7 +12,9 @@
   "scripts": {
     "build": "tsdown",
     "dev": "tsdown --watch",
-    "test": "vitest"
+    "test": "vitest",
+    "test:watch": "vitest watch",
+    "bench": "vitest bench"
   },
   "keywords": [],
   "author": "xuannghia <xuannghia.dev@gmail.com>",
