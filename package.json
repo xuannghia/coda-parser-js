@@ -18,7 +18,7 @@
     "test": "vitest",
     "test:watch": "vitest watch",
     "bench": "vitest bench",
-    "release": "pnpm test && pnpm run build && && npm publish && git push --follow-tags"
+    "release": "pnpm test && pnpm run build && npm publish && git push --follow-tags"
   },
   "keywords": [],
   "author": "xuannghia <xuannghia.dev@gmail.com>",
