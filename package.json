@@ -2,19 +2,23 @@
   "name": "coda-parser-js",
   "version": "1.0.0",
   "description": "A JavaScript parser for Belgian CODA banking files",
-  "main": "./dist/index.js",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "main": "./dist/index.mjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
   "exports": {
-    ".": "./dist/index.js",
+    ".": "./dist/index.mjs",
     "./package.json": "./package.json"
   },
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsdown",
     "dev": "tsdown --watch",
     "test": "vitest",
     "test:watch": "vitest watch",
-    "bench": "vitest bench"
+    "bench": "vitest bench",
+    "release": "pnpm test && pnpm run build && && npm publish && git push --follow-tags"
   },
   "keywords": [],
   "author": "xuannghia <xuannghia.dev@gmail.com>",
