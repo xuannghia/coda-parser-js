@@ -1,5 +1,9 @@
 # CODA Parser JS
 
+[![npm](https://img.shields.io/npm/v/coda-parser-js.svg)](https://www.npmjs.com/package/coda-parser-js)
+[![download](https://img.shields.io/npm/dt/coda-parser-js.svg)](https://www.npmjs.com/package/coda-parser-js)
+[![bundlephobia](https://img.shields.io/bundlephobia/minzip/coda-parser-js.svg)](https://bundlephobia.com/package/coda-parser-js)
+
 A simple TypeScript/JavaScript parser for Belgian CODA banking files.
 
 ## Installation
