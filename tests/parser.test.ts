@@ -86,6 +86,7 @@ describe('Parser', () => {
     expect(result[0].transactions[0].structuredMessage).toBe('000003505158');
     expect(result[0].transactions[0].amount).toBe(5);
     expect(result[0].transactions[0].account.name).toBe('KLANT1 MET NAAM1');
+    expect(result[0].transactions[0].bankReference).toBe('JRFC00120DSCCOCACAERT');
     expect(result[0].transactions[0].account.number).toBe('BE22313215646432');
   });
 

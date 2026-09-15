@@ -60,6 +60,8 @@ export class TransactionParser {
       clientReference = transactionPart2Line.clientReference.value;
     }
 
+    const bankReference = transactionPart1Line.bankReference.value || '';
+
     return new Transaction(
       account,
       statementSequence,
@@ -72,7 +74,8 @@ export class TransactionParser {
       structuredMessage,
       sepaDirectDebit,
       transactionCode,
-      clientReference
+      clientReference,
+      bankReference
     );
   }
 

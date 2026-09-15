@@ -1,6 +1,6 @@
 {
   "name": "coda-parser-js",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A JavaScript parser for Belgian CODA banking files",
   "main": "./dist/index.mjs",
   "module": "./dist/index.mjs",

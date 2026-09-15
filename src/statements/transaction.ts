@@ -15,6 +15,8 @@ export class Transaction {
   readonly sepaDirectDebit: SepaDirectDebit | null;
   readonly transactionCode: TransactionCode;
   readonly clientReference: string;
+  /** Bank-assigned reference from record 21; the bank's own transaction id. */
+  readonly bankReference: string;
 
   constructor(
     account: AccountOtherParty,
@@ -28,7 +30,8 @@ export class Transaction {
     structuredMessage: string,
     sepaDirectDebit: SepaDirectDebit | null,
     transactionCode: TransactionCode,
-    clientReference: string
+    clientReference: string,
+    bankReference: string
   ) {
     this.account = account;
     this.statementSequence = statementSequence;
@@ -42,5 +45,6 @@ export class Transaction {
     this.sepaDirectDebit = sepaDirectDebit;
     this.transactionCode = transactionCode;
     this.clientReference = clientReference;
+    this.bankReference = bankReference;
   }
 }
